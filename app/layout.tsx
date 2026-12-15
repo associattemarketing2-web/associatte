@@ -113,6 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Fonts are self-hosted by next/font, so no Google Fonts preconnect is needed. */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
         <meta name="theme-color" content="#005E60" />
+        <meta name="business-profile-verification" content="KvHsatAh1Iy-W6nhm0RuFmEjWJ9oM4y0zG1cDzWYsFk"></meta>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
