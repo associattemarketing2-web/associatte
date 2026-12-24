@@ -42,6 +42,12 @@ const nextConfig = {
         pathname: "/**",
       },
       {
+        // Mappingg project images (projects copied from mappingg.com, lib/mappingg).
+        protocol: "https",
+        hostname: "www.mappingg.com",
+        pathname: "/api/**",
+      },
+      {
         // Vercel Blob store — where admin-uploaded images live in production.
         protocol: "https",
         hostname: "*.public.blob.vercel-storage.com",

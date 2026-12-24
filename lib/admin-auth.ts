@@ -7,21 +7,22 @@ import {
   DEFAULT_EMPLOYEE_PERMISSIONS,
   decodePermissions,
 } from './admin-permissions';
+import { verifyValue } from './admin-session';
 
 /**
  * Admin session helpers.
  *
- * Auth is cookie-based (see proxy.ts + /api/admin/login). The cookie VALUE
- * is the signed-in role: `admin` (full access) or `employee` (limited access).
- * Older sessions stored the literal string `authenticated` — we treat that as
- * `admin` for backwards compatibility so existing logins aren't kicked out.
+ * Auth is cookie-based (see proxy.ts + /api/admin/login). The cookie holds the
+ * signed-in role — `admin` (full access) or `employee` (limited access) — signed
+ * with an expiry (lib/admin-session.ts). Unsigned or tampered cookies are ignored.
  */
 export const ADMIN_COOKIE = 'associatte_admin';
 
 export type AdminRole = 'admin' | 'employee';
 
-function normalize(value: string | undefined): AdminRole | null {
-  if (value === 'admin' || value === 'authenticated') return 'admin';
+export function normalize(cookie: string | undefined): AdminRole | null {
+  const value = verifyValue(cookie);
+  if (value === 'admin') return 'admin';
   if (value === 'employee') return 'employee';
   return null;
 }
@@ -39,7 +40,7 @@ export function getRoleFromRequest(req: NextRequest): AdminRole | null {
 
 function permissionsFor(role: AdminRole | null, permsCookie: string | undefined): Permissions | null {
   if (role === 'admin') return ADMIN_PERMISSIONS;
-  if (role === 'employee') return decodePermissions(permsCookie) ?? DEFAULT_EMPLOYEE_PERMISSIONS;
+  if (role === 'employee') return decodePermissions(verifyValue(permsCookie)) ?? DEFAULT_EMPLOYEE_PERMISSIONS;
   return null;
 }
 

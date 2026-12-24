@@ -7,6 +7,7 @@ import {
 } from '@/lib/categories';
 import { matchesSearch } from '@/lib/search';
 import { pageMetadata } from '@/lib/seo-pages';
+import { getMirrorProjects, MIRROR_CITIES } from '@/lib/mappingg/projects';
 import type { Project, ProjectConfiguration, ProjectFloorPlan, ProjectNearbyPlace } from '@/types/project';
 
 type NormalizedDeveloper = { name: string; established?: string; projectsCount?: number; description?: string };
@@ -84,14 +85,19 @@ export default async function ProjectsPage({
     bhk?: string;
     minPrice?: string;
     maxPrice?: string;
+    page?: string;
   }>
 }) {
   const params = await searchParams;
 
-  const [projects, siteConfig] = await Promise.all([
+  // Associatte's own projects (MongoDB) first, then every Mappingg project from
+  // Associatte's Postgres copy (lib/mappingg) — curated pages win on a shared slug.
+  const [curated, mirror, siteConfig] = await Promise.all([
     getAllProjects(),
+    getMirrorProjects(),
     getSiteConfig(),
   ]);
+  const projects = [...curated, ...mirror];
 
   // Dynamic (admin-managed) category lists.
   const allTypeIds = typeIdsOf(siteConfig.propertyTypes);
@@ -113,11 +119,13 @@ export default async function ProjectsPage({
   // Projects section shows ONLY projects (data store `projects.json`) — no merge
   // with properties, so nothing double-shows across the Projects/Properties pages.
   // Only published listings are public; drop pending/hidden ones.
-  const uniqueProjects = Array.from(
-    new Map(
-      projects.filter(isPubliclyVisible).map(normalizeProject).map((p) => [p.slug, p]),
-    ).values(),
-  );
+  const uniqueProjects: NormalizedProject[] = [];
+  const seenSlugs = new Set<string>();
+  for (const p of projects.filter(isPubliclyVisible).map(normalizeProject)) {
+    if (seenSlugs.has(p.slug)) continue;
+    seenSlugs.add(p.slug);
+    uniqueProjects.push(p);
+  }
 
   // Counts drive the tab badge numbers.
   const typeCounts = countByType(uniqueProjects, projectTypes.map((t) => t.id), allTypeIds);
@@ -188,6 +196,13 @@ export default async function ProjectsPage({
   });
 
   const locations = getAllLocations();
+  const locationLabel = (key: string) => MIRROR_CITIES[key]?.name || key;
+
+  // 24 cards per page: ~1,000 projects on one page froze phones.
+  const PER_PAGE = 24;
+  const pageCount = Math.max(1, Math.ceil(filteredProjects.length / PER_PAGE));
+  const currentPage = Math.min(pageCount, Math.max(1, parseInt(params.page || '1', 10) || 1));
+  const pageProjects = filteredProjects.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
   const builders = getAllBuilders();
   const bhks = getAllBHKs();
 
@@ -198,6 +213,12 @@ export default async function ProjectsPage({
   if (params.q) preserved.set('q', params.q);
   if (params.bhk) preserved.set('bhk', params.bhk);
   const preservedStr = preserved.toString();
+  const pageHref = (n: number) => {
+    const q = new URLSearchParams(preserved);
+    q.set('type', activeType);
+    if (n > 1) q.set('page', String(n));
+    return `/projects?${q.toString()}`;
+  };
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -211,7 +232,7 @@ export default async function ProjectsPage({
             {activeInfo.description}
           </p>
           <p className="text-sm text-white/70 mb-6">
-            {filteredProjects.length} {activeInfo.title.toLowerCase()} across Pune, Mumbai &amp; KDMC
+            {filteredProjects.length} {activeInfo.title.toLowerCase()} across {locations.length} cities
           </p>
 
           {/* 🔹 Property Type Tabs — only types that have listings are shown */}
@@ -258,7 +279,7 @@ export default async function ProjectsPage({
             <select name="location" defaultValue={params.location}
               className="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-[#F8C21C]">
               <option value="">All Locations</option>
-              {locations.map(loc => <option key={loc} value={loc} className="text-gray-900">{loc}</option>)}
+              {locations.map(loc => <option key={loc} value={loc} className="text-gray-900">{locationLabel(String(loc))}</option>)}
             </select>
 
             <select name="builder" defaultValue={params.builder}
@@ -309,10 +330,35 @@ export default async function ProjectsPage({
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredProjects.map((project) => (
+              {pageProjects.map((project) => (
                 <ProjectCard key={project.slug} project={project} />
               ))}
             </div>
+          )}
+
+          {pageCount > 1 && (
+            <nav className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="Pagination">
+              {currentPage > 1 && (
+                <a href={pageHref(currentPage - 1)} rel="prev" className="px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 hover:border-[#005E60]">← Previous</a>
+              )}
+              {Array.from({ length: pageCount }, (_, i) => i + 1)
+                .filter((n) => n === 1 || n === pageCount || Math.abs(n - currentPage) <= 2)
+                .map((n, i, arr) => (
+                  <span key={n} className="flex items-center gap-2">
+                    {i > 0 && n - arr[i - 1] > 1 && <span className="text-gray-400">…</span>}
+                    <a
+                      href={pageHref(n)}
+                      aria-current={n === currentPage ? 'page' : undefined}
+                      className={`min-w-10 text-center px-3 py-2 rounded-lg border ${n === currentPage ? 'bg-[#005E60] text-white border-[#005E60]' : 'bg-white text-gray-700 border-gray-300 hover:border-[#005E60]'}`}
+                    >
+                      {n}
+                    </a>
+                  </span>
+                ))}
+              {currentPage < pageCount && (
+                <a href={pageHref(currentPage + 1)} rel="next" className="px-4 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 hover:border-[#005E60]">Next →</a>
+              )}
+            </nav>
           )}
         </div>
       </section>

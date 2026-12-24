@@ -7,6 +7,7 @@
 import { getAllProjects, getAllProperties } from '@/lib/data-store';
 import { isPubliclyVisible } from '@/lib/visibility';
 import { BUILDER_SLUG_MAP, getBuilderSlug } from '@/lib/builder-slugs';
+import { getMirrorProjects, mirrorAlias, MIRROR_CITIES } from '@/lib/mappingg/projects';
 import type { Project } from '@/types/project';
 import { SITE_URL, SITE_NAME, absoluteUrl, canonicalUrl, clampText } from './site';
 
@@ -14,15 +15,20 @@ import { SITE_URL, SITE_NAME, absoluteUrl, canonicalUrl, clampText } from './sit
 // Data access
 // ---------------------------------------------------------------------------
 
-/** Every listing (projects + properties), deduped by slug, regardless of status. */
+/**
+ * Every listing (projects + properties), deduped by slug, regardless of status.
+ * Curated Associatte listings come first; the Mappingg projects copied into
+ * Associatte's own database (lib/mappingg) follow, so a curated page always wins.
+ */
 export async function getAllListings(): Promise<Project[]> {
-  const [projects, properties] = await Promise.all([
+  const [projects, properties, mirror] = await Promise.all([
     getAllProjects().catch(() => [] as Project[]),
     getAllProperties().catch(() => [] as Project[]),
+    getMirrorProjects(),
   ]);
   const seen = new Set<string>();
   const out: Project[] = [];
-  for (const p of [...projects, ...properties]) {
+  for (const p of [...projects, ...properties, ...mirror]) {
     if (!p?.slug || seen.has(p.slug)) continue;
     seen.add(p.slug);
     out.push(p);
@@ -44,11 +50,27 @@ export async function findListingBySlug(slug: string): Promise<Project | null> {
     /* keep raw */
   }
   const all = await getAllListings();
-  return (
+  const hit =
     all.find((p) => p.slug === decoded) ||
-    all.find((p) => p.slug?.toLowerCase() === decoded.toLowerCase()) ||
-    null
-  );
+    all.find((p) => p.slug?.toLowerCase() === decoded.toLowerCase());
+  if (hit) return hit;
+  // A Mappingg project's earlier slug, or one shown through a curated page: the page 308s to it.
+  const alias = await mirrorAlias(decoded.toLowerCase());
+  return alias ? all.find((p) => p.slug === alias) || null : null;
+}
+
+/** Whether a listing comes from Mappingg (copied into Associatte's database). */
+export const isMirrorListing = (p: Project) => p.source === 'mappingg';
+
+/**
+ * City hub for any listing: the /locations page for Pune, Mumbai and KDMC,
+ * else the /new-projects/<city> page of the other Mappingg cities.
+ */
+export function cityHub(p: Project): { key: string; name: string; path: string } | null {
+  const key = String(p.location || '').toLowerCase().trim();
+  if (CITY_PAGES[key]) return { key, name: CITY_PAGES[key].name, path: `/locations/${key}` };
+  if (MIRROR_CITIES[key]) return { key, name: MIRROR_CITIES[key].name, path: `/new-projects/${key}` };
+  return null;
 }
 
 // ---------------------------------------------------------------------------
@@ -238,7 +260,7 @@ export function listingDescription(p: Project): string {
   );
   if (status) parts.push(`${status}.`);
   if (p.possessionDate && !/tba|n\/a/i.test(p.possessionDate)) parts.push(`Possession ${p.possessionDate}.`);
-  if (rera) parts.push(`MahaRERA ${rera}.`);
+  if (rera) parts.push(`${/maharashtra/i.test(p.fullLocation?.state || 'Maharashtra') ? 'MahaRERA' : 'RERA'} ${rera}.`);
   parts.push('See floor plans, amenities & location.');
   return clampText(parts.join(' '), 160);
 }
@@ -282,7 +304,7 @@ export function listingJsonLd(p: Project, opts: { breadcrumb: Record<string, unk
       addressLocality: areaName(p) || cityName(p),
       addressRegion: p.fullLocation?.state || 'Maharashtra',
       postalCode: p.fullLocation?.pincode,
-      addressCountry: 'IN',
+      addressCountry: (p.fullLocation as { country?: string } | undefined)?.country || 'IN',
     },
     geo: coords ? { '@type': 'GeoCoordinates', latitude: coords.lat, longitude: coords.lng } : undefined,
     amenityFeature: (p.amenities || []).slice(0, 30).map((a) => ({
@@ -291,7 +313,7 @@ export function listingJsonLd(p: Project, opts: { breadcrumb: Record<string, unk
       value: true,
     })),
     additionalProperty: rera
-      ? [{ '@type': 'PropertyValue', name: 'MahaRERA registration number', value: rera }]
+      ? [{ '@type': 'PropertyValue', name: `${/maharashtra/i.test(p.fullLocation?.state || 'Maharashtra') ? 'MahaRERA' : 'RERA'} registration number`, value: rera }]
       : undefined,
   };
 

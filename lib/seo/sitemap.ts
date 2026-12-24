@@ -13,6 +13,7 @@ import {
   listingEligibility,
   listingPath,
 } from './listings';
+import { HUB_CITY_KEYS } from './city-hubs';
 import { blogCanonicalPath, blogDates, blogEligibility, blogPath, getPublicBlogs } from './blogs';
 
 export interface SitemapEntry {
@@ -28,7 +29,7 @@ export type SitemapType = (typeof SITEMAP_TYPES)[number];
 export const MAX_URLS_PER_SITEMAP = 45000;
 
 /** Public static pages that aren't in the admin SEO registry. */
-const EXTRA_STATIC_PATHS = ['/locations', '/awards', '/news', '/calculator'];
+const EXTRA_STATIC_PATHS = ['/locations', '/awards', '/news', '/calculator', '/new-projects'];
 
 function latest(dates: (string | undefined)[]): string | undefined {
   const valid = dates.filter((d): d is string => Boolean(d)).sort();
@@ -82,7 +83,14 @@ async function locationEntries(): Promise<SitemapEntry[]> {
         lastmod: latest(inCity.map((p) => toIsoDate(p.updatedAt))),
       };
     })
-    .filter((e): e is { loc: string; lastmod: string | undefined } => Boolean(e));
+    .filter((e): e is { loc: string; lastmod: string | undefined } => Boolean(e))
+    .concat(
+      // /new-projects/<city>: every project of a city, area by area (lib/seo/city-hubs.ts).
+      HUB_CITY_KEYS.map((key) => {
+        const inCity = listings.filter((p) => String(p.location || '').toLowerCase() === key);
+        return inCity.length ? { loc: canonicalUrl(`/new-projects/${key}`), lastmod: latest(inCity.map((p) => toIsoDate(p.updatedAt))) } : null;
+      }).filter((e): e is { loc: string; lastmod: string | undefined } => Boolean(e)),
+    );
 }
 
 async function developerEntries(): Promise<SitemapEntry[]> {

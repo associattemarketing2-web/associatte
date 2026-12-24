@@ -9,11 +9,11 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { isPubliclyVisible } from '@/lib/visibility';
 import { getSeoOverride, keywordsToArray } from '@/lib/seo-store';
 import {
-  CITY_PAGES,
   areaName,
   bhkSummary,
-  cityKey,
+  cityHub,
   cleanPrice,
+  isMirrorListing,
   findListingBySlug,
   getPublicListings,
   listingDescription,
@@ -29,9 +29,11 @@ import PropertyPageClient from './PropertyPageClient';
 
 export const revalidate = 300;
 
-// Prerender every live listing; new ones render on first request and are cached.
+// Prerender the curated listings; the ~1,000 Mappingg projects render on first
+// request and are then cached (ISR), so builds stay fast and new ones appear at once.
+export const dynamicParams = true;
 export async function generateStaticParams() {
-  return (await getPublicListings()).map((p) => ({ slug: p.slug }));
+  return (await getPublicListings()).filter((p) => !isMirrorListing(p)).map((p) => ({ slug: p.slug }));
 }
 
 type Params = { params: Promise<{ slug: string }> };
@@ -79,10 +81,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 /** Similar listings in the same city (same area first), in the shape the client renders. */
 function similarFor(project: Project, all: Project[]) {
-  const key = cityKey(project);
+  const key = cityHub(project)?.key;
   const area = areaName(project).toLowerCase();
   return all
-    .filter((p) => p.slug !== project.slug && key && cityKey(p) === key)
+    .filter((p) => p.slug !== project.slug && key && cityHub(p)?.key === key)
     .sort((a, b) => Number(areaName(b).toLowerCase() === area) - Number(areaName(a).toLowerCase() === area))
     .slice(0, 3)
     .map((p) => ({
@@ -109,9 +111,9 @@ export default async function PropertyPage({ params }: Params) {
   if (!isPubliclyVisible(project)) notFound();
 
   const publicListings = await getPublicListings();
-  const key = cityKey(project);
+  const hub = cityHub(project);
   const breadcrumb = breadcrumbJsonLd([
-    ...(key ? [{ name: `Properties in ${CITY_PAGES[key].name}`, path: `/locations/${key}` }] : []),
+    ...(hub ? [{ name: `Properties in ${hub.name}`, path: hub.path }] : []),
     { name: project.name, path: listingPath(project) },
   ]);
 
@@ -121,7 +123,7 @@ export default async function PropertyPage({ params }: Params) {
       <PropertyPageClient
         initialProject={project}
         initialSimilar={similarFor(project, publicListings)}
-        cityPage={key}
+        cityPage={hub?.path || null}
       />
     </>
   );

@@ -21,6 +21,10 @@ interface NewLaunchCard {
   name: string;
   location: string;
   bhk: string;
+  /** Short configuration line for the card: the first two types, then "+N more". */
+  bhkShort: string;
+  /** Some details don't fit the card and are only on the project page ("Know more"). */
+  hasMore: boolean;
   sqft: string;
   price: string;
   image: string;
@@ -65,11 +69,18 @@ function mapToCard(p: Project): NewLaunchCard {
 
   const developerName = typeof p.developer === 'string' ? undefined : p.developer?.name;
 
+  const MAX_TYPES = 2;
+  const bhkShort = bhkTypes.length
+    ? `${bhkTypes.slice(0, MAX_TYPES).join(', ')}${bhkTypes.length > MAX_TYPES ? ` +${bhkTypes.length - MAX_TYPES} more` : ''}`
+    : 'On Request';
+
   return {
     slug: p.slug || '',
     name: String(p.name || 'Untitled Project'),
     location: displayLocation,
     bhk: bhkTypes.join(', ') || 'On Request',
+    bhkShort,
+    hasMore: bhkTypes.length > MAX_TYPES || areas.length > 2,
     sqft,
     price: p.priceDetails?.range || p.price || 'Price on request',
     image: p.image || p.gallery?.[0] || FALLBACK_IMAGE,
@@ -236,9 +247,12 @@ export default function NewlyLaunchedProjects({
               <Link
                 key={project.slug}
                 href={`/property/${project.slug}`}
-                className="group block flex-shrink-0 w-[85vw] max-w-[400px] sm:w-[400px] md:w-[420px]"
+                className="group flex flex-shrink-0 w-[85vw] max-w-[400px] sm:w-[400px] md:w-[420px]"
+                aria-label={`${project.name} — know more`}
               >
-                <article className="group w-full bg-white rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 cursor-pointer relative">
+                {/* Every card is the same height; details that don't fit stay on one line
+                    (truncated / "+N more") and the full list is on the project page. */}
+                <article className="group w-full h-[212px] flex flex-col bg-white rounded-xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 cursor-pointer relative overflow-hidden">
                   {/* NEW LAUNCH Badge - Brand Gold */}
                   <div className="absolute top-4 left-4 z-10">
                     <span className="inline-block px-3 py-1 bg-[#F8C21C] text-[#1f2937] text-[10px] font-bold uppercase tracking-wider rounded-lg shadow-sm">
@@ -274,33 +288,35 @@ export default function NewlyLaunchedProjects({
                         <span className="truncate">{project.location}</span>
                       </div>
 
-                      <div className="flex items-center gap-2 text-xs text-[#6b7280] mb-2">
-                        <div className="flex items-center gap-1">
-                          <Bed size={12} className="text-[#8B0000] flex-shrink-0" />
-                          <span>{project.bhk}</span>
-                        </div>
-                        <span className="text-gray-300">|</span>
-                        <div className="flex items-center gap-1">
-                          <Square size={12} className="text-[#8B0000] flex-shrink-0" />
-                          <span className="truncate">{project.sqft}</span>
-                        </div>
+                      <div className="flex items-center gap-1 text-xs text-[#6b7280] mb-1 min-w-0" title={project.bhk}>
+                        <Bed size={12} className="text-[#8B0000] flex-shrink-0" />
+                        <span className="truncate">{project.bhkShort}</span>
+                      </div>
+                      <div className="flex items-center gap-1 text-xs text-[#6b7280] mb-2 min-w-0" title={project.sqft}>
+                        <Square size={12} className="text-[#8B0000] flex-shrink-0" />
+                        <span className="truncate">{project.sqft}</span>
                       </div>
 
-                      <div className="inline-block px-3 py-1 bg-[#ECF1F8] text-[#005E60] text-xs font-bold rounded-full">
+                      <div className="max-w-full inline-block px-3 py-1 bg-[#ECF1F8] text-[#005E60] text-xs font-bold rounded-full truncate align-top" title={project.price}>
                         {project.price}
                       </div>
                     </div>
                   </div>
 
-                  {/* Divider */}
-                  <div className="my-3 border-t border-gray-100" />
-
-                  {/* Bottom Text */}
-                  <div className="flex items-center gap-1.5 text-xs">
-                    <Tag size={12} className="text-[#8B0000] flex-shrink-0" />
-                    <span className="text-[#1f2937]">
-                      Get preferred options <span className="font-bold text-[#8B0000]">@ZERO Brokerage</span>
-                    </span>
+                  {/* Bottom: always at the same place on every card */}
+                  <div className="mt-auto">
+                    <div className="my-3 border-t border-gray-100" />
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <Tag size={12} className="text-[#8B0000] flex-shrink-0" />
+                        <span className="text-[#1f2937] truncate">
+                          Get preferred options <span className="font-bold text-[#8B0000]">@ZERO Brokerage</span>
+                        </span>
+                      </div>
+                      <span className="flex-shrink-0 font-semibold text-[#005E60] group-hover:underline">
+                        {project.hasMore ? 'Know more →' : 'View →'}
+                      </span>
+                    </div>
                   </div>
                 </article>
               </Link>

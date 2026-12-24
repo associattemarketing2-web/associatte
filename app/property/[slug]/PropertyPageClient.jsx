@@ -41,7 +41,7 @@ function transformProject(project) {
     priceRange: project.priceDetails?.range || project.price,
     pricePerSqft: project.priceDetails?.perSqft,
     developer: project.developer?.name,
-    developerLogo: developerLogo,
+    developerLogo: developerLogo || project.developerLogo || null,
     developerSlug: developerSlug,
     image: project.image,
     bhk: uniqueBhk,
@@ -68,6 +68,8 @@ function transformProject(project) {
     })) || [],
 
     about: project.about,
+    highlights: project.highlights || [],
+    mapCoords: project.mapCoords || null,
     amenities: (project.amenities || []).map(name => {
       const iconMap = {
         'Children\'s Play Area': 'playground',
@@ -100,7 +102,7 @@ function transformProject(project) {
       establishmentYear: project.developer?.established,
       listedProjects: project.developer?.projectsCount?.toString(),
       description: project.developer?.description,
-      logo: developerLogo,
+      logo: developerLogo || project.developerLogo || null,
       slug: developerSlug
     },
     reraNumber: project.reraNumber,
@@ -452,7 +454,7 @@ export default function PropertyPageClient({ initialProject = null, initialSimil
               <Link href="/" className="hover:text-[#F8C21C] transition-colors">Home</Link>
               <Icons.ChevronRight />
               {cityPage ? (
-                <Link href={`/locations/${cityPage}`} className="hover:text-[#F8C21C] transition-colors capitalize">
+                <Link href={cityPage.startsWith('/') ? cityPage : `/locations/${cityPage}`} className="hover:text-[#F8C21C] transition-colors capitalize">
                   {propertyData.location.city}
                 </Link>
               ) : (
@@ -599,9 +601,19 @@ export default function PropertyPageClient({ initialProject = null, initialSimil
 
               <section id="overview" className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 scroll-mt-24">
                 <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2"><span className="w-1.5 h-6 bg-[#F8C21C] rounded-full"></span>About {propertyData.title}</h2>
-                <p className="text-gray-700 leading-relaxed">{propertyData.about}</p>
+                <p className="text-gray-700 leading-relaxed whitespace-pre-line">{propertyData.about}</p>
               </section>
 
+              {propertyData.amenities.length === 0 && propertyData.highlights.length > 0 && (
+                <section id="highlights" className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 scroll-mt-24">
+                  <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2"><span className="w-1.5 h-6 bg-[#F8C21C] rounded-full"></span>Highlights</h2>
+                  <ul className="list-disc pl-5 space-y-1 text-gray-700">
+                    {propertyData.highlights.map((h, i) => <li key={i}>{h}</li>)}
+                  </ul>
+                </section>
+              )}
+
+              {propertyData.amenities.length > 0 && (
               <section id="amenities" className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden scroll-mt-24">
                 <div className="p-6 border-b border-gray-100">
                   <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2"><span className="w-1.5 h-6 bg-[#F8C21C] rounded-full"></span>Premium Amenities</h2>
@@ -615,6 +627,7 @@ export default function PropertyPageClient({ initialProject = null, initialSimil
                   ))}
                 </div>
               </section>
+              )}
 
               <section id="location" className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 scroll-mt-24">
                 <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2"><span className="w-1.5 h-6 bg-[#F8C21C] rounded-full"></span>Location & Connectivity</h2>
@@ -627,6 +640,16 @@ export default function PropertyPageClient({ initialProject = null, initialSimil
                     <div className="text-center">
                       <div className="w-16 h-16 bg-[#005E60]/10 rounded-full flex items-center justify-center mx-auto mb-3" style={{ color: COLORS.primary }}><Icons.Location /></div>
                       <p className="text-gray-600">Location map coming soon</p>
+                      {propertyData.mapCoords && (
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${propertyData.mapCoords.lat},${propertyData.mapCoords.lng}`}
+                          target="_blank"
+                          rel="noopener"
+                          className="inline-block mt-2 text-sm font-semibold text-[#005E60] hover:underline"
+                        >
+                          View the exact location on Google Maps →
+                        </a>
+                      )}
                     </div>
                   </div>
                 )}

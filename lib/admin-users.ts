@@ -4,15 +4,15 @@ import {
   DEFAULT_EMPLOYEE_PERMISSIONS,
 } from './admin-permissions';
 import { readJson, writeJson, usingBlob } from './blob-store';
+import { checkPassword, hashPassword, isHashed } from './admin-session';
 
 /**
  * Employee account store.
  *
  * Employees are limited admin users whose access is controlled per-section
  * (see `permissions`). They're persisted to `data/admin-users.json` alongside
- * the other file-based data. Passwords are stored in plaintext to match the
- * existing simple admin scheme — fine for an internal tool, but swap for
- * hashing if this ever goes public.
+ * the other file-based data. Passwords are stored as scrypt hashes; accounts
+ * saved earlier with a plaintext password are upgraded on their next login.
  */
 export interface Employee {
   id: string;
@@ -70,8 +70,12 @@ export async function findEmployeeByCredentials(
 ): Promise<Employee | null> {
   const users = await readUsers();
   const match = users.find(
-    (u) => u.email.toLowerCase() === email.trim().toLowerCase() && u.password === password,
+    (u) => u.email.toLowerCase() === email.trim().toLowerCase() && checkPassword(password, u.password),
   );
+  if (match && !isHashed(match.password)) {
+    match.password = hashPassword(password);
+    await writeUsers(users).catch(() => undefined); // the login still succeeds if the upgrade can't be saved
+  }
   return match || null;
 }
 
@@ -109,7 +113,7 @@ export async function createEmployee(data: {
     id: (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`),
     name,
     email,
-    password,
+    password: hashPassword(password),
     permissions,
     createdAt: new Date().toISOString(),
   };

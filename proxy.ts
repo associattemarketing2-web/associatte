@@ -10,16 +10,8 @@ import {
   can,
   hasSectionAccess,
 } from '@/lib/admin-permissions';
-
-// Name of the admin session cookie (set in /api/admin/login). Its value is the
-// signed-in role: `admin`, `employee`, or legacy `authenticated` (== admin).
-export const ADMIN_COOKIE = 'associatte_admin';
-
-function roleFromCookie(value: string | undefined): 'admin' | 'employee' | null {
-  if (value === 'admin' || value === 'authenticated') return 'admin';
-  if (value === 'employee') return 'employee';
-  return null;
-}
+import { ADMIN_COOKIE, normalize as roleFromCookie } from '@/lib/admin-auth';
+import { verifyValue } from '@/lib/admin-session';
 
 // Routes only the main admin may ever reach.
 const ADMIN_ONLY = ['/admin/employees', '/admin/settings', '/admin/chatbot', '/admin/leads', '/admin/news', '/admin/awards'];
@@ -91,7 +83,7 @@ export function proxy(req: NextRequest) {
   const req_ = requirementFor(pathname);
   if (req_) {
     const perms: Permissions =
-      decodePermissions(req.cookies.get(PERMS_COOKIE)?.value) ?? DEFAULT_EMPLOYEE_PERMISSIONS;
+      decodePermissions(verifyValue(req.cookies.get(PERMS_COOKIE)?.value)) ?? DEFAULT_EMPLOYEE_PERMISSIONS;
     const allowed =
       req_.action === null
         ? hasSectionAccess(perms, req_.section)

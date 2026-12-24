@@ -38,3 +38,12 @@ export function revalidateListing(slug?: string) {
   safe('/');
   sitemaps();
 }
+
+/** After a Mappingg sync: every project page, the city hubs and the sitemaps. */
+export function revalidateMirror() {
+  safe('/property/[slug]', 'page');
+  safe('/new-projects', 'layout');
+  safe('/locations/[city]', 'layout');
+  safe('/builders/[slug]', 'page');
+  sitemaps();
+}

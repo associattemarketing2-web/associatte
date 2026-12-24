@@ -48,6 +48,10 @@ export default function BuilderProjectCard({ project }: BuilderProjectCardProps)
   const displayLocation = project.fullLocation?.area || project.location || 'Location not specified';
   const displayPrice = project.priceDetails?.range || project.price || 'Contact for Price';
   const displayImage = project.images?.[0] || project.image || FALLBACK_IMAGE;
+  // Mappingg projects: images are served (already resized) by mappingg.com, so they skip
+  // Next's optimizer; the pin picture there is usually the developer logo — shown whole.
+  const fromMappingg = /^https:\/\/www\.mappingg\.com\//.test(displayImage);
+  const isLogo = fromMappingg && /\/api\/media\/pins\//.test(displayImage);
   
   // ✅ Extract BHK from configurations OR bhk array
   const configBHKs = project.priceDetails?.configurations
@@ -107,7 +111,8 @@ export default function BuilderProjectCard({ project }: BuilderProjectCardProps)
             src={displayImage}
             alt={displayName}
             fill
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            unoptimized={fromMappingg}
+            className={`${isLogo ? 'object-contain p-6 bg-white' : 'object-cover object-center'} group-hover:scale-105 transition-transform duration-500`}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             priority={false}
             onError={(e) => {

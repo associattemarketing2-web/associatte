@@ -6,6 +6,7 @@
 // Titles/descriptions are built from the live listings, and an admin SEO
 // override for the path wins over them.
 
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getSeoOverride, keywordsToArray } from '@/lib/seo-store';
@@ -138,6 +139,16 @@ export default async function CityLocationLayout({
         data={breadcrumbJsonLd([{ name: `Properties in ${CITY_PAGES[key].name}`, path: `/locations/${key}` }])}
       />
       {children}
+      {/* Every project in the city (Associatte + Mappingg), area by area, server-rendered. */}
+      <section className="bg-white border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900">All {listings.length.toLocaleString('en-IN')} projects in {CITY_PAGES[key].name}</h2>
+            <p className="text-gray-600 mt-1">Every new launch, under-construction and ready project, grouped by area — with price, configuration, RERA and possession.</p>
+          </div>
+          <Link href={`/new-projects/${key}`} className="btn-primary whitespace-nowrap text-center">See all projects →</Link>
+        </div>
+      </section>
     </>
   );
 }
