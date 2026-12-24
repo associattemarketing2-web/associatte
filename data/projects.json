@@ -3,7 +3,7 @@
     "slug": "mantra-one-residency",
     "name": "Mantra One Residency",
     "location": "pune",
-    "price": "₹2.4 Cr",
+    "price": "₹2.65 Cr onwards",
     "image": "/projects/mantra-one-residency.webp",
     "masterPlan": "/floorplans/mantra-one-residency-master.webp",
     "locationMap": "/maps/mantra-one-residency-location.webp",
@@ -15,38 +15,20 @@
       "landmark": "Magarpatta"
     },
     "priceDetails": {
-      "range": "₹ 2.4 Cr* Onwards",
-      "perSqft": "1236 sq.ft - 3800 sq.ft",
+      "range": "₹2.65 Cr onwards",
+      "perSqft": "Limited Inventory 3 & 4 BHK",
       "configurations": [
-        {
-          "type": "2 BHK",
-          "area": "1236 sq.ft",
-          "price": "₹2.4 Cr* Onwards",
-          "description": "Modern 2 BHK with modular kitchen"
-        },
         {
           "type": "3 BHK",
           "area": "1464 - 1696 sq.ft",
-          "price": "₹2.85 Cr* Onwards",
+          "price": "₹2.6 - 2.95 Cr* Onwards*",
           "description": "Spacious 3 BHK with balcony"
         },
         {
           "type": "4 BHK",
           "area": "1874 - 2088 sq.ft",
-          "price": "₹3.75 Cr* Onwards",
+          "price": "₹3.77 - 3.85 Cr* Onwards*",
           "description": "Spacious 4 BHK with balcony"
-        },
-        {
-          "type": "Penthouse",
-          "area": "3525 sq.ft",
-          "price": "₹On Request*",
-          "description": ""
-        },
-        {
-          "type": "Garden Villa",
-          "area": "3800 sq.ft",
-          "price": "₹On Request*",
-          "description": ""
         }
       ]
     },
@@ -68,17 +50,17 @@
     ],
     "floorPlans": [
       {
-        "type": "2 BHK",
-        "area": "1236 sq.ft",
-        "image": "/floorplans/mantra-2bhk.webp"
-      },
-      {
         "type": "3 BHK",
         "area": "1464 - 1696 sq.ft",
         "image": "/floorplans/mantra-3bhk.webp"
+      },
+      {
+        "type": "4 BHK",
+        "area": "1874 - 2088 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Dec 2029",
+    "possessionDate": "Jun 2029",
     "reraNumber": "P52100066482",
     "gallery": [
       "/gallery/mantra-1.webp",
@@ -88,8 +70,8 @@
       "/gallery/mantra-5.webp"
     ],
     "mapCoords": {
-      "lat": 18.5975,
-      "lng": 73.7898
+      "lat": 18.5231925,
+      "lng": 73.9283338
     },
     "nearbyPlaces": [
       {
@@ -109,20 +91,25 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹36,500/month",
+      "startingFrom": "₹1,47,500/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": true,
-    "launchDate": "2026-06-15"
+    "launchDate": "2026-06-15",
+    "soldOut": false,
+    "bhk": [
+      "3 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "mantra-mayfair",
     "name": "Mantra Mayfair",
     "location": "pune",
-    "price": "₹1.96 Cr* onwards",
+    "price": "₹2.2 Cr onwards",
     "image": "/projects/mantra-mayfair.webp",
     "masterPlan": "/floorplans/mantra-mayfair-master.webp",
     "locationMap": "/maps/mantra-mayfair-location.webp",
@@ -134,19 +121,31 @@
       "landmark": "Magarpatta IT Park"
     },
     "priceDetails": {
-      "range": "₹1.96 Cr* Onwards",
-      "perSqft": "1386 sq.ft - 2088 sq.ft",
+      "range": "₹2.2 Cr onwards",
+      "perSqft": "1388 - 2087 sq.ft",
       "configurations": [
         {
+          "type": "2 BHK",
+          "area": "900 - 920 sq.ft",
+          "price": "₹1.55 Cr – ₹1.65 Cr* onwards*",
+          "description": ""
+        },
+        {
           "type": "3 BHK",
-          "area": "1386 sq.ft - 1509 sq.ft",
-          "price": "₹1.96 Cr* Onwards",
+          "area": "1440 - 1460 sq.ft",
+          "price": "₹2.55 Cr – ₹2.65 Cr* onwards*",
           "description": "IT-friendly 3 BHK with work-from-home space"
         },
         {
+          "type": "3.5 BHK Duplex",
+          "area": "1600 - 1620 sq.ft",
+          "price": "₹2.82 Cr – ₹2.92 Cr* onwards*",
+          "description": ""
+        },
+        {
           "type": "4 BHK",
-          "area": "1628 - 1747 sq.ft",
-          "price": "₹2.40 Cr* Onwards",
+          "area": "1810 - 1820 sq.ft",
+          "price": "₹3.10 Cr – ₹3.50 Cr* onwards*",
           "description": "Premium 4 BHK with study room"
         }
       ]
@@ -169,18 +168,28 @@
     ],
     "floorPlans": [
       {
+        "type": "2 BHK",
+        "area": "900 - 920 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
         "type": "3 BHK",
-        "area": "1386 - 1509 sq.ft",
+        "area": "1440 - 1460 sq.ft",
         "image": "/floorplans/mayfair-2bhk.webp"
       },
       {
+        "type": "3.5 BHK Duplex",
+        "area": "1600 - 1620 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
         "type": "4 BHK",
-        "area": "1628 - 2088 sq.ft",
+        "area": "1810 - 1820 sq.ft",
         "image": "/floorplans/mayfair-2bhk.webp"
       }
     ],
-    "possessionDate": "Dec 2030",
-    "reraNumber": "P52100079211 | P52100079077",
+    "possessionDate": "Jun 2029",
+    "reraNumber": "P52100079211 | PR1261012600482",
     "gallery": [
       "/gallery/mayfair-gallery1.webp",
       "/gallery/mayfair-gallery2.webp",
@@ -188,8 +197,8 @@
       "public/gallery/mayfair-gallery4.webp"
     ],
     "mapCoords": {
-      "lat": 18.5912,
-      "lng": 73.7389
+      "lat": 18.5356726,
+      "lng": 73.923735
     },
     "nearbyPlaces": [
       {
@@ -204,20 +213,26 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹37,200/month",
+      "startingFrom": "₹1,22,500/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": true,
-    "launchDate": "2026-05-10"
+    "launchDate": "2026-05-10",
+    "bhk": [
+      "2 BHK",
+      "3 BHK",
+      "3.5 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "mantra-meridian",
     "name": "Mantra Meridian",
     "location": "pune",
-    "price": "₹1.20 Cr onwards",
+    "price": "₹1.28 Cr onwards",
     "image": "/projects/mantra-meridian.webp",
     "masterPlan": "/floorplans/mantra-meridian-master.webp",
     "locationMap": "/maps/mantra-meridian-location.webp",
@@ -229,25 +244,25 @@
       "landmark": "Near Balewadi Stadium"
     },
     "priceDetails": {
-      "range": "₹1.20 Cr* Onwards",
-      "perSqft": "834 sq.ft - 1724 sq.ft",
+      "range": "₹1.28 Cr onwards",
+      "perSqft": "873 - 1740 sq.ft",
       "configurations": [
         {
           "type": "2 BHK",
-          "area": "834 sq.ft - 879 sq.ft",
-          "price": "₹1.26 Cr* Onwards",
+          "area": "On Request",
+          "price": "₹On Request",
           "description": "Contemporary 2 BHK with premium finishes"
         },
         {
           "type": "3 BHK",
-          "area": "1043 sq.ft - 1171 sq.ft",
-          "price": "₹1.65 Cr* Onwards",
+          "area": "On Request",
+          "price": "₹On Request",
           "description": "Luxury 3 BHK with panoramic views"
         },
         {
           "type": "4 BHK",
-          "area": "1724 sq.ft ",
-          "price": "₹2.99 Cr* Onwards",
+          "area": "On Request",
+          "price": "₹On Request",
           "description": "Luxury 4 BHK with panoramic views"
         }
       ]
@@ -272,16 +287,21 @@
     "floorPlans": [
       {
         "type": "2 BHK",
-        "area": "834 sq.ft - 879 sq.ft",
+        "area": "On Request",
         "image": "/floorplans/meridian-2bhk.webp"
       },
       {
         "type": "3 BHK",
-        "area": "1043 sq.ft - 1171 sq.ft",
+        "area": "On Request",
         "image": "/floorplans/meridian-3bhk.webp"
+      },
+      {
+        "type": "4 BHK",
+        "area": "On Request",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Dec 2029",
+    "possessionDate": "Jun 2029",
     "reraNumber": "P52100045688",
     "gallery": [
       "/gallery/meridian-1.webp",
@@ -291,8 +311,8 @@
       "/gallery/meridian-5.webp"
     ],
     "mapCoords": {
-      "lat": 18.5593,
-      "lng": 73.7815
+      "lat": 18.5812312,
+      "lng": 73.7744841
     },
     "nearbyPlaces": [
       {
@@ -307,14 +327,19 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹38,500/month",
+      "startingFrom": "₹71,000/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "2 BHK",
+      "3 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "mantra-magnus",
@@ -415,7 +440,7 @@
     "slug": "mantra-milange",
     "name": "Mantra Melange",
     "location": "pune",
-    "price": "₹1.05 Cr* onwards",
+    "price": "₹1.25 Cr onwards",
     "image": "/projects/milange.webp",
     "masterPlan": "/floorplans/mantra-meridian-master.webp",
     "locationMap": "/maps/mantra-milange-location.webp",
@@ -427,19 +452,19 @@
       "landmark": "Near EON IT Park"
     },
     "priceDetails": {
-      "range": "₹1.05 Cr* Onwards",
-      "perSqft": "843 sq.ft - 1177 sq.ft",
+      "range": "₹1.25 Cr onwards",
+      "perSqft": "843 - 1177 sq.ft",
       "configurations": [
         {
           "type": "2 BHK",
-          "area": "843 - 884 sq.ft",
-          "price": "₹1.05 Cr* onwards",
+          "area": "758 - 800 sq.ft",
+          "price": "₹On Request",
           "description": "IT-proximity 2 BHK with smart home features"
         },
         {
           "type": "3 BHK",
-          "area": "1098 - 1177 sq.ft",
-          "price": "₹1.55 Cr* Onwards",
+          "area": "1010 - 1043 sq.ft",
+          "price": "₹On Request",
           "description": "Premium 3 BHK with balcony garden"
         }
       ]
@@ -463,17 +488,17 @@
     "floorPlans": [
       {
         "type": "2 BHK",
-        "area": "843 - 884 sq.ft",
+        "area": "758 - 800 sq.ft",
         "image": "/floorplans/milange-2bhk.webp"
       },
       {
         "type": "3 BHK",
-        "area": "1098 - 1177 sq.ft",
+        "area": "1010 - 1043 sq.ft",
         "image": "/floorplans/milange-3bhk.webp"
       }
     ],
-    "possessionDate": "Dec 2029-30",
-    "reraNumber": "P52100079582",
+    "possessionDate": "Dec 2029",
+    "reraNumber": "PM1261012601312 | P52100079582",
     "gallery": [
       "/gallery/milange-1.webp",
       "/gallery/milange-2.webp",
@@ -482,8 +507,8 @@
       "/gallery/milange-5.webp"
     ],
     "mapCoords": {
-      "lat": 18.5579,
-      "lng": 73.9453
+      "lat": 18.529798,
+      "lng": 73.9357406
     },
     "nearbyPlaces": [
       {
@@ -498,14 +523,19 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹37,500/month",
+      "startingFrom": "₹69,500/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "2 BHK",
+      "3 BHK",
+      "Shop"
+    ]
   },
   {
     "slug": "mantra-codename-paradise",
@@ -618,7 +648,7 @@
     "slug": "lodha-mundhwa",
     "name": "Lodha Mundhwa",
     "location": "pune",
-    "price": "₹ On Request",
+    "price": "₹3 Cr onwards",
     "image": "/projects/lodha-mundhwa.webp",
     "masterPlan": "/floorplans/Comming soon.webp",
     "locationMap": "/maps/lodha-mundhwa-location.webp",
@@ -630,20 +660,26 @@
       "landmark": "Near Phoenix Mall"
     },
     "priceDetails": {
-      "range": "₹On Request",
-      "perSqft": "Coming Soon sq.ft",
+      "range": "₹3 Cr onwards",
+      "perSqft": "1300 - 2050 sq.ft",
       "configurations": [
         {
-          "type": "2 BHK",
-          "area": "Comming Soon sq.ft",
-          "price": "₹On Request",
-          "description": "Premium 2 BHK with Lodha quality finishes"
+          "type": "3 BHK",
+          "area": "1300 - 1400 sq.ft",
+          "price": "₹3 Cr",
+          "description": "Spacious 3 BHK by Lodha"
         },
         {
-          "type": "3 BHK",
-          "area": "Comming Soon sq.ft",
+          "type": "3.5 BHK",
+          "area": "1500 - 1600 sq.ft",
           "price": "₹On Request",
-          "description": "Luxury 3 BHK with panoramic views"
+          "description": "3 BHK with an extra study / utility room"
+        },
+        {
+          "type": "4 BHK",
+          "area": "2000 - 2050 sq.ft",
+          "price": "₹On Request",
+          "description": "Large 4 BHK residences"
         }
       ]
     },
@@ -653,33 +689,54 @@
       "projectsCount": 200,
       "description": "Lodha Group is India's largest real estate developer with iconic projects across Mumbai, Pune, Bangalore, and London."
     },
-    "about": "Lodha Mundhwa is an upcoming apartment project in Mundhwa, Pune. It offers 2 and 3 BHK homes designed for modern family living. The project is in the pre-launch stage, which means early buyers can get special prices. The exact sizes and rates will be shared with registered customers first. Right now, the starting price is on request. Lodha Group is known for quality construction and on-time delivery. With possession set for May 2029, you have time to plan your finances. Mundhwa is close to IT parks, schools, and hospitals, making it a smart choice for both living and long-term value. Prices will depend on the floor, view, and size of the apartment. Reach out to our team to get the latest price list and floor plans. Booking early gives you access to the best units at the most attractive rates.",
+    "about": "Lodha Mundhwa is an upcoming residential project by Lodha in Mundhwa, Pune. Spread over 12 acres, it has 3 towers of 40 floors with about 450 homes. It offers 3 BHK (1300 - 1400 sq.ft), 3.5 BHK (1500 - 1600 sq.ft) and 4 BHK (2000 - 2050 sq.ft) apartments, along with penthouses and duplexes. The 3 BHK homes start at ₹3 Cr; prices for the larger homes are on request. The launch is planned for January 2027 and possession for May 2029. The project is not yet RERA registered (launching soon). Expressions of interest (EOI) are open now at ₹4.50 Lacs to get the best price and inventory. Contact our team for the latest price list and floor plans.",
     "amenities": [
-      "Infinity Pool",
-      "State-of-art Gym",
-      "Spa & Sauna",
+      "Clubhouse",
+      "Swimming Pool",
+      "Gym",
       "Kids Play Area",
       "Jogging Track",
-      "24/7 Security",
-      "Clubhouse",
-      "Landscaped Gardens",
-      "Tennis Court",
-      "Indoor Games"
+      "Landscaped Garden",
+      "Indoor Games",
+      "Multipurpose Hall",
+      "Sports Court",
+      "Yoga Deck",
+      "Senior Citizen Area",
+      "Pet Park",
+      "Amphitheatre",
+      "Party Lawn",
+      "Library",
+      "Mini Theatre",
+      "Spa / Sauna",
+      "24x7 Security",
+      "CCTV",
+      "Power Backup",
+      "EV Charging",
+      "Rainwater Harvesting",
+      "Visitor Parking",
+      "Covered Parking",
+      "Lifts",
+      "Fire Safety"
     ],
     "floorPlans": [
       {
-        "type": "2 BHK",
-        "area": "Comming Soon sq.ft",
-        "image": "/floorplans/lodha-1bhk.webp"
+        "type": "3 BHK",
+        "area": "1300 - 1400 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       },
       {
-        "type": "3 BHK",
-        "area": "Comming Soon sq.ft",
-        "image": "/floorplans/lodha-2bhk.webp"
+        "type": "3.5 BHK",
+        "area": "1500 - 1600 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "4 BHK",
+        "area": "2000 - 2050 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Mar 2027",
-    "reraNumber": "Comming Soon",
+    "possessionDate": "May 2029",
+    "reraNumber": "Launching soon",
     "gallery": [
       "/gallery/lodha-1.webp",
       "/gallery/lodha-2.webp",
@@ -689,8 +746,8 @@
       "/gallery/lodha-gallery1.webp"
     ],
     "mapCoords": {
-      "lat": 18.5314,
-      "lng": 73.926
+      "lat": 18.5256575,
+      "lng": 73.9226401
     },
     "nearbyPlaces": [
       {
@@ -710,20 +767,27 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹39,500/month",
+      "startingFrom": "₹1,69,000/month",
       "downPayment": "25%",
       "interestRate": "8.25%",
       "tenure": "30 Years"
     },
     "category": "residential",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "3 BHK",
+      "3.5 BHK",
+      "4 BHK",
+      "Penthouse",
+      "Duplex"
+    ]
   },
   {
     "slug": "birla-punya",
     "name": "Birla Punya",
     "location": "pune",
-    "price": "₹1.75 Cr* Onwards",
+    "price": "₹1.75 Cr onwards",
     "image": "/projects/birla-punya.webp",
     "masterPlan": "/floorplans/birla-punya-master.webp",
     "locationMap": "/maps/birla-punya-location.webp",
@@ -735,26 +799,26 @@
       "landmark": "Near Amanora Mall"
     },
     "priceDetails": {
-      "range": "₹1.86 Cr* Onwards",
-      "perSqft": "875 - 1805 sq.ft",
+      "range": "₹1.75 Cr onwards",
+      "perSqft": "869 - 2082 sq.ft",
       "configurations": [
         {
           "type": "2 BHK",
-          "area": "875 - 909 sq.ft",
-          "price": "₹1.86 Cr* onwards",
+          "area": "869 - 1349 sq.ft",
+          "price": "₹1.75 Cr – ₹2.77 Cr",
           "description": "Elegant 1 BHK with Birla quality"
         },
         {
-          "type": "3 BHK",
-          "area": "1451 - 1465 sq.ft",
-          "price": "₹3.39 Cr* Onwards",
-          "description": "Spacious 3 BHK with premium fittings"
+          "type": "3 BHK / 3.5 BHK",
+          "area": "1242 - 1907 sq.ft",
+          "price": "₹3.40 Cr – ₹3.82 Cr",
+          "description": ""
         },
         {
-          "type": "4 BHK",
-          "area": "1805 sq.ft",
-          "price": "₹4.35 Cr* Onwards",
-          "description": "Spacious 4 BHK with premium fittings"
+          "type": "4 BHK / 4.5 BHK",
+          "area": "1735 - 2082 sq.ft",
+          "price": "₹4.22 Cr – ₹4.85 Cr",
+          "description": ""
         }
       ]
     },
@@ -764,7 +828,7 @@
       "projectsCount": 15,
       "description": "Birla Estates brings the trusted Birla legacy to real estate with focus on quality, sustainability, and customer delight."
     },
-    "about": "Birla Punya is an opulent residential community in Sangamwadi, Central Pune. It presents 2 BHK, 3 BHK, and 4 BHK lavish residences with huge decks. The newly launched Signature tower under Phase 2 comprises exclusive 4 BHK apartments for the discerning individuals. The apartments are finely designed with imported marble flooring, high-end finishes, and branded CP fittings by Kohler, Grohe, and Toto. These Vastu-compliant homes are well-designed, providing ample space, natural light, and ventilation. Along with this, it also hosts 50+ lifestyle amenities. They are a business lounge, semi-olympic swimming pool, landscaped garden, gymnasium, riverfront promenades, kids’ play area, spa, mini theatre, net cricket, lounge deck, etc.",
+    "about": "Birla Punya by Birla Estates offers 2, 3 and 4 BHK residences in 4 high-rise towers on 5 acres in Central Pune, with 79% open green space, an exclusive clubhouse and 50+ amenities.",
     "amenities": [
       "Swimming Pool",
       "Gym",
@@ -778,16 +842,21 @@
     "floorPlans": [
       {
         "type": "2 BHK",
-        "area": "875 - 909 sq.ft",
+        "area": "869 - 1349 sq.ft",
         "image": "/floorplans/birla-2bhk.webp"
       },
       {
-        "type": "3 BHK",
-        "area": "1451 - 1465 sq.ft",
-        "image": "/floorplans/birla-3bhk.webp"
+        "type": "3 BHK / 3.5 BHK",
+        "area": "1242 - 1907 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "4 BHK / 4.5 BHK",
+        "area": "1735 - 2082 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Dec 2031",
+    "possessionDate": "Sep 2031",
     "reraNumber": "P52100079533",
     "gallery": [
       "/gallery/birla-punya1.webp",
@@ -797,8 +866,8 @@
       "/gallery/birla-punya5.webp"
     ],
     "mapCoords": {
-      "lat": 18.4912,
-      "lng": 73.9098
+      "lat": 18.5301134,
+      "lng": 73.8655374
     },
     "nearbyPlaces": [
       {
@@ -813,20 +882,25 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹37,800/month",
+      "startingFrom": "₹97,500/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": true,
-    "launchDate": "2026-04-20"
+    "launchDate": "2026-04-20",
+    "bhk": [
+      "2 BHK",
+      "3 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "birla-evem",
     "name": "Birla Evam",
     "location": "pune",
-    "price": "₹71.55 Lacs onwards",
+    "price": "₹79 L onwards",
     "image": "/projects/birla-evem.webp",
     "masterPlan": "/floorplans/birla-evem-master.webp",
     "locationMap": "/maps/birla-evem-location.webp",
@@ -838,19 +912,19 @@
       "landmark": "Near EON IT Park"
     },
     "priceDetails": {
-      "range": "₹71.55 Lacs Onwards",
-      "perSqft": "707 - 1122 sq.ft",
+      "range": "₹79 L onwards",
+      "perSqft": "707 - 2450 sq.ft",
       "configurations": [
         {
           "type": "2 BHK",
-          "area": "707- 805 sq.ft",
-          "price": "₹71.55 Lacs Onwards",
+          "area": "707 - 1275 sq.ft",
+          "price": "₹On Request",
           "description": "Tech-ready 2 BHK for IT professionals"
         },
         {
           "type": "3 BHK",
-          "area": "962 - 1122 sq.ft",
-          "price": "₹97.25 Lacs Onwards",
+          "area": "963 - 2450 sq.ft",
+          "price": "₹On Request",
           "description": "Premium 3 BHK with smart home features"
         }
       ]
@@ -861,7 +935,7 @@
       "projectsCount": 15,
       "description": "Creating sustainable, premium homes with the Birla promise of quality."
     },
-    "about": "Birla Manjari brings a new vision of contemporary living to Pune East, offering a thoughtfully designed residential destination that balances elegance, comfort, and nature. Set across a vast 16.5 acre canvas, the project is enriched with expansive green open areas and carefully curated lifestyle amenities that encourage relaxation, recreation, and community living. The sleek high-rise towers are designed to maximize space, light, and ventilation, creating homes that feel open, airy, and welcoming. Located in the rapidly developing Hadapsar–Manjari belt, the project enjoys seamless access to major business districts, reputed schools, healthcare facilities, and shopping destinations. Every element of the development is crafted to support a well-rounded lifestyle — from peaceful landscaped zones to vibrant social spaces. With smartly planned 2 and 3 BHK residences, Birla Manjari stands as a modern address for families who aspire to live in a well-connected, nature-inspired, and future-ready environment.",
+    "about": "Birla Evam is a 16.5+ acre community of 2 and 3 BHK homes with retail in Manjari Budruk, Pune, with 68.7% open space, an approx. 6-acre central green, 50+ amenities and IGBC Gold pre-certification. Phase 1 has 4 high-rise towers and a clubhouse, with 8 homes per floor.",
     "amenities": [
       "Swimming Pool",
       "Gym",
@@ -875,12 +949,12 @@
     "floorPlans": [
       {
         "type": "2 BHK",
-        "area": "707- 805 sq.ft",
+        "area": "707 - 1275 sq.ft",
         "image": "/floorplans/evem-2bhk.webp"
       },
       {
         "type": "3 BHK",
-        "area": "962 - 1122 sq.ft",
+        "area": "963 - 2450 sq.ft",
         "image": "/floorplans/evem-3bhk.webp"
       }
     ],
@@ -893,8 +967,8 @@
       "/gallery/evem-4.webp"
     ],
     "mapCoords": {
-      "lat": 18.5579,
-      "lng": 73.9453
+      "lat": 18.5041875,
+      "lng": 73.9823383
     },
     "nearbyPlaces": [
       {
@@ -909,14 +983,18 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹38,200/month",
+      "startingFrom": "₹44,000/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "2 BHK",
+      "3 BHK"
+    ]
   },
   {
     "slug": "shapoorji-tree-cloud",
@@ -1424,7 +1502,7 @@
     "slug": "jhamtani-ace-abundance",
     "name": "Jhamtani Ace Abundance",
     "location": "pune",
-    "price": "₹1.85 Cr* Onwards",
+    "price": "₹1.95 Cr onwards",
     "image": "/projects/jhamtani-ace-abundance.webp",
     "masterPlan": "/floorplans/mantra-meridian-master.webp",
     "locationMap": "/maps/jhamtani-ace-abundance-location.webp",
@@ -1436,26 +1514,32 @@
       "landmark": "Near Phoenix Mall"
     },
     "priceDetails": {
-      "range": "₹1.85 Cr* Onwards",
-      "perSqft": "1293 - 1916 sq.ft",
+      "range": "₹1.95 Cr onwards",
+      "perSqft": "1293 - 1927 sq.ft",
       "configurations": [
         {
           "type": "3 BHK",
-          "area": "1293 sq.ft",
-          "price": "₹1.85 Cr* Onwards",
+          "area": "1293 - 1585 sq.ft",
+          "price": "₹1.85 Cr* Onwards*",
           "description": "Value 3 BHK with modern amenities"
         },
         {
           "type": "4 BHK",
-          "area": "1808 sq.ft",
-          "price": "₹2.64 Cr* Onwards",
+          "area": "1691 - 1808 sq.ft",
+          "price": "₹2.64 Cr* Onwards*",
           "description": "Spacious 4 BHK with premium fittings"
         },
         {
           "type": "4.5 BHK",
-          "area": "1916 sq.ft",
-          "price": "₹2.90 Cr* Onwards",
+          "area": "1800 - 1929 sq.ft",
+          "price": "₹3.38+ Cr* Onwards*",
           "description": "Spacious 4.5 BHK with premium fittings"
+        },
+        {
+          "type": "Larger / Duplex / Jodi Options /5 BHK",
+          "area": "3500 sq.ft",
+          "price": "₹On Request",
+          "description": ""
         }
       ]
     },
@@ -1477,16 +1561,26 @@
     "floorPlans": [
       {
         "type": "3 BHK",
-        "area": "1293 sq.ft",
+        "area": "1293 - 1585 sq.ft",
         "image": "/floorplans/ace-3bhk.webp"
       },
       {
+        "type": "4 BHK",
+        "area": "1691 - 1808 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
         "type": "4.5 BHK",
-        "area": "1916 sq.ft",
+        "area": "1800 - 1929 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "Larger / Duplex / Jodi Options /5 BHK",
+        "area": "3500 sq.ft",
         "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Dec 2027 - 30 ",
+    "possessionDate": "Mar 2030",
     "reraNumber": "PR1260002500852",
     "gallery": [
       "/gallery/ace-1.webp",
@@ -1496,8 +1590,8 @@
       "/gallery/ace-5.webp"
     ],
     "mapCoords": {
-      "lat": 18.5679,
-      "lng": 73.9719
+      "lat": 18.5324887,
+      "lng": 73.9287293
     },
     "nearbyPlaces": [
       {
@@ -1512,20 +1606,25 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹35,800/month",
+      "startingFrom": "₹1,08,500/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "residential",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "soldOut": false,
+    "bhk": [
+      "3 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "kumar-prism",
     "name": "Kumar Prism",
     "location": "pune",
-    "price": "₹1.95 Cr* Onwards",
+    "price": "₹2.2 Cr onwards",
     "image": "/projects/kumar-prism.webp",
     "masterPlan": "/floorplans/kumar-prism-master.webp",
     "locationMap": "/maps/kumar-prism-location.webp",
@@ -1537,19 +1636,19 @@
       "landmark": "Near EON IT Park"
     },
     "priceDetails": {
-      "range": "₹1.95 Cr* Onwards",
+      "range": "₹2.2 Cr onwards",
       "perSqft": "1335 - 1722 sq.ft",
       "configurations": [
         {
           "type": "3 BHK",
-          "area": "1335 - 1358 sq.ft",
-          "price": "₹1.95 Cr* Onwards",
+          "area": "1335 - 1650 sq.ft",
+          "price": "₹On Request",
           "description": "IT-proximity 3 BHK with smart features"
         },
         {
           "type": "4 BHK",
           "area": "1722 sq.ft",
-          "price": "₹2.75 Cr* Onwards",
+          "price": "₹On Request",
           "description": "Premium 4 BHK with balcony garden"
         }
       ]
@@ -1573,7 +1672,7 @@
     "floorPlans": [
       {
         "type": "3 BHK",
-        "area": "1335 - 1358 sq.ft",
+        "area": "1335 - 1650 sq.ft",
         "image": "/floorplans/prism-3bhk.webp"
       },
       {
@@ -1582,8 +1681,8 @@
         "image": "/floorplans/prism-4bhk.webp"
       }
     ],
-    "possessionDate": "Mar 2027",
-    "reraNumber": "P52100048139",
+    "possessionDate": "Dec 2031",
+    "reraNumber": "PM1260002501640",
     "gallery": [
       "/gallery/prism-1.webp",
       "/gallery/prism-2.webp",
@@ -1593,8 +1692,8 @@
       "/gallery/prism-6.webp"
     ],
     "mapCoords": {
-      "lat": 18.5579,
-      "lng": 73.9453
+      "lat": 18.5239588,
+      "lng": 73.9340293
     },
     "nearbyPlaces": [
       {
@@ -1609,20 +1708,24 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹38,100/month",
+      "startingFrom": "₹1,22,500/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "residential",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "3 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "panchshil-57avenue",
     "name": "Panchshil 57 Avenue",
     "location": "pune",
-    "price": "₹4 Cr++ onwards",
+    "price": "₹4.32 Cr onwards",
     "image": "/projects/panchshil-57avenue.webp",
     "masterPlan": "/floorplans/On- request-master.webp",
     "locationMap": "/maps/panchshil-57avenue-location.webp",
@@ -1634,26 +1737,26 @@
       "landmark": "Near Phoenix Mall"
     },
     "priceDetails": {
-      "range": "₹4 Cr++ Onwards",
-      "perSqft": "1803 - 2701 sq.ft",
+      "range": "₹4.32 Cr onwards",
+      "perSqft": "2017 - 3326 sq.ft",
       "configurations": [
         {
-          "type": "3 BHK",
-          "area": "On Request",
+          "type": "3, 3.5, and 4.5 BHK luxury residences",
+          "area": "1803 to 2033+ sq.ft",
           "price": "₹On Request",
-          "description": "Luxury 3 BHK in prime Koregaon Park"
-        },
-        {
-          "type": "3.5 BHK",
-          "area": "1803.27 Sq. ft",
-          "price": "₹On Request",
-          "description": "Luxury 3 BHK in prime Koregaon Park"
+          "description": ""
         },
         {
           "type": "4.5 BHK",
-          "area": "2701.20 sq.ft",
+          "area": "3326 to 3474+ sq.ft",
           "price": "₹On Request",
           "description": "Penthouse-style 4.5 BHK with premium finishes"
+        },
+        {
+          "type": "Special Layouts",
+          "area": "Duplex residences and podium-level apartments with private g",
+          "price": "₹On Request",
+          "description": ""
         }
       ]
     },
@@ -1676,17 +1779,22 @@
     ],
     "floorPlans": [
       {
-        "type": "3.5 BHK",
-        "area": "1803.27 Sq. ft",
-        "image": "/floorplans/57ave-3.5bhk.webp"
+        "type": "3, 3.5, and 4.5 BHK luxury residences",
+        "area": "1803 to 2033+ sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       },
       {
         "type": "4.5 BHK",
-        "area": "2701.20 sq.ft",
+        "area": "3326 to 3474+ sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "Special Layouts",
+        "area": "Duplex residences and podium-level apartments with private g",
         "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Dec 2029 - 30",
+    "possessionDate": "Dec 2029",
     "reraNumber": "PR1260002503013",
     "gallery": [
       "/gallery/57ave-1.webp",
@@ -1695,8 +1803,8 @@
       "/gallery/57ave-4.webp"
     ],
     "mapCoords": {
-      "lat": 18.5362,
-      "lng": 73.8958
+      "lat": 18.5293657,
+      "lng": 73.928048
     },
     "nearbyPlaces": [
       {
@@ -1711,14 +1819,19 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹68,000/month",
+      "startingFrom": "₹2,43,500/month",
       "downPayment": "25%",
       "interestRate": "8.25%",
       "tenure": "30 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": true,
-    "launchDate": "2026-06-01"
+    "launchDate": "2026-06-01",
+    "bhk": [
+      "3 BHK",
+      "3.5 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "panchshil-lohegaon-plotting",
@@ -1928,7 +2041,7 @@
     "slug": "tribeca-trump-tower",
     "name": "Tribeca Trump Tower",
     "location": "pune",
-    "price": "₹8.10 Cr* Onwards",
+    "price": "₹8.1 Cr onwards",
     "image": "/projects/tribeca-trump-tower.webp",
     "masterPlan": "/floorplans/tribeca-trump-tower-master.webp",
     "locationMap": "/maps/tribeca-trump-tower-location.webp.jpeg",
@@ -1940,14 +2053,32 @@
       "landmark": "Near Balewadi Stadium"
     },
     "priceDetails": {
-      "range": "₹8.10 Cr* Onwards",
-      "perSqft": "3000 - 18000 sq.ft",
+      "range": "₹8.1 Cr onwards",
+      "perSqft": "1320 - 18000 sq.ft",
       "configurations": [
         {
-          "type": "Office Space",
-          "area": "3000 - 18000 sq.ft",
-          "price": "₹8.10 Cr* Onwards",
-          "description": "Luxury established enterprises"
+          "type": "High-Street Retail & Showrooms",
+          "area": "2200 sq.ft onwards",
+          "price": "₹8.10 Cr* Onwards*",
+          "description": ""
+        },
+        {
+          "type": "Boutique Strata Suites ( ft. Entrepreneurs, family offices,",
+          "area": "1400 - 3500 sq.ft",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
+          "type": "Half-Floor Plates ( Mid-sized corporate offices)",
+          "area": "9000 sq.ft",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
+          "type": "Full-Floor Plates (Large enterprises, MNC regional headquart",
+          "area": "18000 - 18500 sq.ft",
+          "price": "₹On Request",
+          "description": ""
         }
       ]
     },
@@ -1971,18 +2102,28 @@
     ],
     "floorPlans": [
       {
-        "type": "3 BHK",
-        "area": "3525 sq.ft",
-        "image": "/floorplans/trump-tower-floor-plan-1-a.webp"
+        "type": "High-Street Retail & Showrooms",
+        "area": "2200 sq.ft onwards",
+        "image": "/floorplans/Comming soon.webp"
       },
       {
-        "type": "4 BHK",
-        "area": "4550 - 6050 sq.ft",
-        "image": "/floorplans/trump-tower-floor-plan-10-a.webp"
+        "type": "Boutique Strata Suites ( ft. Entrepreneurs, family offices,",
+        "area": "1400 - 3500 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "Half-Floor Plates ( Mid-sized corporate offices)",
+        "area": "9000 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "Full-Floor Plates (Large enterprises, MNC regional headquart",
+        "area": "18000 - 18500 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Dec 2028 - 30",
-    "reraNumber": "P52100066551",
+    "possessionDate": "Dec 2030",
+    "reraNumber": "P52100077843 | P5210006655",
     "gallery": [
       "/gallery/trump-1.webp",
       "/gallery/trump-2.webp",
@@ -1992,8 +2133,8 @@
       "/gallery/trump-6.webp"
     ],
     "mapCoords": {
-      "lat": 18.5593,
-      "lng": 73.7815
+      "lat": 18.5308967,
+      "lng": 73.9168417
     },
     "nearbyPlaces": [
       {
@@ -2008,20 +2149,23 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹82,000/month",
+      "startingFrom": "₹4,56,500/month",
       "downPayment": "25%",
       "interestRate": "8.25%",
       "tenure": "30 Years"
     },
     "category": "commercial",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "Office"
+    ]
   },
   {
     "slug": "magarpatta-city-nova-residency",
     "name": "Magarpatta City Nova Residency",
     "location": "pune",
-    "price": "₹1.05 Cr* Onwards",
+    "price": "₹1.08 Cr onwards",
     "image": "/projects/magarpatta-nova-residency.webp",
     "masterPlan": "/floorplans/magarpatta-nova-residency-master.webp",
     "locationMap": "/maps/magarpatta-nova-residency-location.webp",
@@ -2033,20 +2177,32 @@
       "landmark": "Within Magarpatta Township"
     },
     "priceDetails": {
-      "range": "₹1.05 Cr* Onwards",
-      "perSqft": "809.56 - 14.27.95 sq.ft",
+      "range": "₹1.08 Cr onwards",
+      "perSqft": "810 - 1428 sq.ft",
       "configurations": [
         {
           "type": "2 BHK",
-          "area": "809.56 - 989.97 sq.ft",
-          "price": "₹1.05 Cr* Onwards",
+          "area": "809 - 875 sq.ft",
+          "price": "₹98 Lakh",
           "description": "Township living 2 BHK with all amenities"
         },
         {
+          "type": "2.5 BHK",
+          "area": "989 sq.ft",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
           "type": "3 BHK",
-          "area": "1082.32 - 1427.95 sq.ft",
-          "price": "₹1.51 Cr* Onwards",
+          "area": "1082 - 1233 sq.ft",
+          "price": "₹On Request",
           "description": "Premium 3 BHK with garden views"
+        },
+        {
+          "type": "3.5 BHK",
+          "area": "1427 sq.ft",
+          "price": "₹On Request",
+          "description": ""
         }
       ]
     },
@@ -2072,24 +2228,34 @@
     "floorPlans": [
       {
         "type": "2 BHK",
-        "area": "809.56 - 989.97 sq.ft",
+        "area": "809 - 875 sq.ft",
         "image": "/floorplans/nova-2bhk.webp"
       },
       {
+        "type": "2.5 BHK",
+        "area": "989 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
         "type": "3 BHK",
-        "area": "1082.32 - 1427.95 sq.ft",
+        "area": "1082 - 1233 sq.ft",
         "image": "/floorplans/nova-3bhk.webp"
+      },
+      {
+        "type": "3.5 BHK",
+        "area": "1427 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Ready to Move",
+    "possessionDate": "Mar 2028",
     "reraNumber": "P52100055577",
     "gallery": [
       "/gallery/nova-1.webp",
       "/gallery/nova-2.webp"
     ],
     "mapCoords": {
-      "lat": 18.5167,
-      "lng": 73.9298
+      "lat": 18.5241912,
+      "lng": 73.9168027
     },
     "nearbyPlaces": [
       {
@@ -2109,14 +2275,20 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹39,000/month",
+      "startingFrom": "₹60,000/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "ready",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "2 BHK",
+      "2.5 BHK",
+      "3 BHK",
+      "3.5 BHK"
+    ]
   },
   {
     "slug": "magarpatta-city-nova-elegance",
@@ -2293,7 +2465,7 @@
     "slug": "magarpatta-city-rvc-flamingo",
     "name": "Magarpatta City RVC Flamingo",
     "location": "pune",
-    "price": "₹73.85 Lacs Onwards",
+    "price": "₹73.62 L onwards",
     "image": "/projects/magarpatta-rvc-flamingo.webp",
     "masterPlan": "/floorplans/magarpatta-rvc-flamingo-master.webp",
     "locationMap": "/maps/magarpatta-rvc-flamingo-location.webp",
@@ -2305,19 +2477,25 @@
       "landmark": "Within Magarpatta Township"
     },
     "priceDetails": {
-      "range": "₹73.85 Lacs Onwards",
-      "perSqft": "755 - 1190 sq.ft",
+      "range": "₹73.62 L onwards",
+      "perSqft": "800 - 1200 sq.ft",
       "configurations": [
         {
           "type": "2 BHK",
-          "area": "755 - 980 sq.ft",
-          "price": "₹73.85 Lacs Onwards",
+          "area": "On Request",
+          "price": "₹On Request",
           "description": "Ultra-premium 2 BHK with luxury finishes"
         },
         {
+          "type": "2.5 BHK",
+          "area": "On Request",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
           "type": "3 BHK",
-          "area": "1145 - 1190 sq.ft",
-          "price": "₹1.12 Cr* Onwards",
+          "area": "On Request",
+          "price": "₹On Request",
           "description": "Penthouse-style 3 BHK with terrace"
         }
       ]
@@ -2342,16 +2520,21 @@
     "floorPlans": [
       {
         "type": "2 BHK",
-        "area": "755 - 840 sq.ft",
+        "area": "On Request",
         "image": "/floorplans/flamingo-2bhk.webp"
       },
       {
+        "type": "2.5 BHK",
+        "area": "On Request",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
         "type": "3 BHK",
-        "area": "1145 - 1190 sq.ft",
+        "area": "On Request",
         "image": "/floorplans/Onrequest-unit-plan.webp"
       }
     ],
-    "possessionDate": "Ready to Move",
+    "possessionDate": "Just Launched",
     "reraNumber": "PR1260002600177",
     "gallery": [
       "/gallery/flamingo-1.webp",
@@ -2362,8 +2545,8 @@
       "/gallery/flamingo-6.webp"
     ],
     "mapCoords": {
-      "lat": 18.5167,
-      "lng": 73.9298
+      "lat": 18.4954569,
+      "lng": 74.0021843
     },
     "nearbyPlaces": [
       {
@@ -2378,20 +2561,25 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹41,800/month",
+      "startingFrom": "₹41,000/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "ready",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "2 BHK",
+      "2.5 BHK",
+      "3 BHK"
+    ]
   },
   {
     "slug": "sai-world-one",
     "name": "Sai World One",
     "location": "mumbai",
-    "price": "₹1.80 Cr* Onwards",
+    "price": "₹2.29 Cr onwards",
     "image": "/projects/sai-world-one.webp",
     "masterPlan": "/floorplans/sai-world-one-master.webp",
     "locationMap": "/maps/sai-world-one-location.webp",
@@ -2403,19 +2591,25 @@
       "landmark": "Near Mumbai-Pune Expressway"
     },
     "priceDetails": {
-      "range": "₹1.80 Cr* Onwards",
-      "perSqft": "815 - 1370 sq.ft",
+      "range": "₹2.29 Cr onwards",
+      "perSqft": "729.58 - 3642 sq.ft",
       "configurations": [
         {
           "type": "2 BHK",
-          "area": "815 sq.ft",
-          "price": "₹1.80 Cr* Onwards",
+          "area": "840",
+          "price": "₹2.29 Cr ++",
           "description": "Compact 2 BHK ideal for first-time buyers"
         },
         {
           "type": "3 BHK",
-          "area": "1370 -1468 sq.ft",
-          "price": "₹2.65 Cr* Onwards",
+          "area": "1119",
+          "price": "₹3.06 Cr ++",
+          "description": "Spacious 3 BHK with modular kitchen"
+        },
+        {
+          "type": "3 BHK",
+          "area": "1254",
+          "price": "₹3.42 Cr ++",
           "description": "Spacious 3 BHK with modular kitchen"
         }
       ]
@@ -2440,17 +2634,22 @@
     "floorPlans": [
       {
         "type": "2 BHK",
-        "area": "815 sq.ft",
+        "area": "840",
         "image": "/floorplans/sai1-1bhk.webp"
       },
       {
         "type": "3 BHK",
-        "area": "1370 - 1468 sq.ft",
+        "area": "1119",
+        "image": "/floorplans/sai1-1bhk.webp"
+      },
+      {
+        "type": "3 BHK",
+        "area": "1254",
         "image": "/floorplans/sai1-1bhk.webp"
       }
     ],
-    "possessionDate": "Dec 2028",
-    "reraNumber": "Comming Soon",
+    "possessionDate": "Dec 2029",
+    "reraNumber": "PR1330002601500",
     "gallery": [
       "/gallery/sai1-1.webp",
       "/gallery/sai1-2.webp",
@@ -2460,8 +2659,8 @@
       "/gallery/sai1-6.webp"
     ],
     "mapCoords": {
-      "lat": 18.9894,
-      "lng": 73.1103
+      "lat": 19.0422684,
+      "lng": 73.0290391
     },
     "nearbyPlaces": [
       {
@@ -2476,20 +2675,28 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹43,000/month",
+      "startingFrom": "₹1,32,000/month",
       "downPayment": "25%",
-      "interestRate": "8.50%",
+      "interestRate": "8.5%",
       "tenure": "30 Years"
     },
     "category": "residential",
     "isNewLaunch": true,
-    "launchDate": "2026-05-25"
+    "launchDate": "2026-05-25",
+    "bhk": [
+      "2 BHK",
+      "3 BHK",
+      "4 BHK",
+      "5+ BHK",
+      "Duplex",
+      "Office"
+    ]
   },
   {
     "slug": "sai-world-empire",
     "name": "Sai World Empire",
     "location": "mumbai",
-    "price": "₹1.53 Cr* Onwards",
+    "price": "₹1.9 – 5.5 Cr",
     "image": "/projects/sai-world-empire.webp",
     "masterPlan": "/floorplans/sai-world-empire-master.webp",
     "locationMap": "/maps/sai-world-empire-location.webp",
@@ -2501,26 +2708,44 @@
       "landmark": "Near Central Park"
     },
     "priceDetails": {
-      "range": "₹1.53 Cr* Onwards",
-      "perSqft": "907 - 3530 sq.ft",
+      "range": "₹1.9 – 5.5 Cr",
+      "perSqft": "791 - 2195 sq.ft",
       "configurations": [
         {
-          "type": "2 BHK",
-          "area": "907 sq.ft",
-          "price": "₹1.53 Cr* Onwards",
-          "description": "Compact 2 BHK ideal for singles and couples"
+          "type": "2BHK",
+          "area": "791",
+          "price": "₹1.90CR ++",
+          "description": ""
         },
         {
-          "type": "3 BHK",
-          "area": "1400 - 2300 sq.ft",
-          "price": "₹2.84 Cr* Onwards",
-          "description": "Spacious 3 BHK with modular kitchen"
+          "type": "2BHK",
+          "area": "877",
+          "price": "₹2.27CR++",
+          "description": ""
         },
         {
-          "type": "4 BHK",
-          "area": "2250 - 3530 sq.ft",
-          "price": "₹4.80 Cr* Onwards",
-          "description": "Luxury 4 BHK with premium finishes"
+          "type": "3BHK",
+          "area": "1178",
+          "price": "₹2.65CR++",
+          "description": ""
+        },
+        {
+          "type": "3BHK",
+          "area": "1407",
+          "price": "₹3.47CR++",
+          "description": ""
+        },
+        {
+          "type": "4BHK",
+          "area": "2093",
+          "price": "₹5.50CR++",
+          "description": ""
+        },
+        {
+          "type": "4BHK",
+          "area": "2193",
+          "price": "₹5.50CR++",
+          "description": ""
         }
       ]
     },
@@ -2547,23 +2772,38 @@
     ],
     "floorPlans": [
       {
-        "type": "2 BHK",
-        "area": "907 - 1490 sq.ft",
-        "image": "/floorplans/sai-1bhk.webp"
+        "type": "2BHK",
+        "area": "791",
+        "image": "/floorplans/Comming soon.webp"
       },
       {
-        "type": "3 BHK",
-        "area": "1400 - 2300 sq.ft",
-        "image": "/floorplans/sai-2bhk.webp"
+        "type": "2BHK",
+        "area": "877",
+        "image": "/floorplans/Comming soon.webp"
       },
       {
-        "type": "4 BHK",
-        "area": "2250 - 3530 sq.ft",
-        "image": "/floorplans/sai-3bhk.webp"
+        "type": "3BHK",
+        "area": "1178",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "3BHK",
+        "area": "1407",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "4BHK",
+        "area": "2093",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "4BHK",
+        "area": "2193",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Jun 2027",
-    "reraNumber": "P51700002446",
+    "possessionDate": "Dec 2026",
+    "reraNumber": "P51700002446 | P52000026796 | P52000051836",
     "gallery": [
       "/gallery/sai-World Empire1.webp",
       "/gallery/sai-World Empire2.webp",
@@ -2572,8 +2812,8 @@
       "/gallery/sai-World Empire5.webp"
     ],
     "mapCoords": {
-      "lat": 19.0448,
-      "lng": 73.0678
+      "lat": 19.0832595,
+      "lng": 73.0744994
     },
     "nearbyPlaces": [
       {
@@ -2598,20 +2838,25 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹42,500/month",
+      "startingFrom": "₹1,09,500/month",
       "downPayment": "25%",
-      "interestRate": "8.50%",
+      "interestRate": "8.5%",
       "tenure": "30 Years"
     },
     "category": "residential",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "2 BHK",
+      "3 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "sai-world-dreams",
     "name": "Sai World Dreams",
     "location": "mumbai",
-    "price": "₹69 Lacs Onwards",
+    "price": "₹52.5 Lacs Onwards",
     "image": "/projects/sai-world-dreams.webp",
     "masterPlan": "/floorplans/sai-world-dreams-master.webp",
     "locationMap": "/maps/sai-world-dreams-location.webp",
@@ -2623,20 +2868,44 @@
       "landmark": "Near MIDC"
     },
     "priceDetails": {
-      "range": "₹69 Lacs Onwards",
-      "perSqft": "609 - 1313sq.ft",
+      "range": "₹52.5 Lacs Onwards",
+      "perSqft": "450 - 1313 sq.ft",
       "configurations": [
         {
+          "type": "1 BHK",
+          "area": "On Request",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
+          "type": "1.5 BHK",
+          "area": "On Request",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
           "type": "2 BHK",
-          "area": "609 - 825 sq.ft",
-          "price": "₹69 Lacs Onwards",
+          "area": "On Request",
+          "price": "₹On Request",
           "description": "Affordable 2 BHK for first-time buyers"
         },
         {
+          "type": "2.5 BHK",
+          "area": "On Request",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
           "type": "3 BHK",
-          "area": "1194 - 1313 sq.ft",
-          "price": "₹1.35 Cr* Onwards",
+          "area": "On Request",
+          "price": "₹On Request",
           "description": "Value 3 BHK with modern amenities"
+        },
+        {
+          "type": "3.5 BHK",
+          "area": "On Request",
+          "price": "₹On Request",
+          "description": ""
         }
       ]
     },
@@ -2658,17 +2927,37 @@
     ],
     "floorPlans": [
       {
+        "type": "1 BHK",
+        "area": "On Request",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "1.5 BHK",
+        "area": "On Request",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
         "type": "2 BHK",
-        "area": "609 - 93.50 sq.ft",
+        "area": "On Request",
         "image": "/floorplans/dreams-3bhk.webp"
       },
       {
+        "type": "2.5 BHK",
+        "area": "On Request",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
         "type": "3 BHK",
-        "area": "1194 - 1313 sq.ft",
+        "area": "On Request",
         "image": "/floorplans/dreams-4bhk.webp"
+      },
+      {
+        "type": "3.5 BHK",
+        "area": "On Request",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Mar 2027",
+    "possessionDate": "Ready & June 2029",
     "reraNumber": "P51700035191",
     "gallery": [
       "/gallery/dreams-1.webp",
@@ -2682,8 +2971,8 @@
       "/gallery/dreams-9.webp"
     ],
     "mapCoords": {
-      "lat": 19.0123,
-      "lng": 73.1234
+      "lat": 19.190832,
+      "lng": 73.089294
     },
     "nearbyPlaces": [
       {
@@ -2698,20 +2987,28 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹43,200/month",
+      "startingFrom": "₹30,500/month",
       "downPayment": "25%",
-      "interestRate": "8.50%",
+      "interestRate": "8.5%",
       "tenure": "30 Years"
     },
     "category": "residential",
     "isNewLaunch": false,
-    "launchDate": ""
+    "launchDate": "",
+    "bhk": [
+      "1 BHK",
+      "1.5 BHK",
+      "2 BHK",
+      "2.5 BHK",
+      "3 BHK",
+      "3.5 BHK"
+    ]
   },
   {
     "slug": "today-nova-vista-nerul",
     "name": "Today Nova Vista Nerul",
     "location": "mumbai",
-    "price": "₹2.05 Cr* Onwards",
+    "price": "₹2.5 Cr onwards",
     "image": "/projects/today-nova-vista-nerul.webp",
     "masterPlan": "/floorplans/blur2-master.webp",
     "locationMap": "/maps/today-nova-vista-nerul-location.webp",
@@ -2723,18 +3020,30 @@
       "landmark": "Near CBD Belapur"
     },
     "priceDetails": {
-      "range": "₹2.05 Cr* Onwards",
-      "perSqft": "850 - 1984 sq.ft",
+      "range": "₹2.5 Cr onwards",
+      "perSqft": "850 - 1978 sq.ft",
       "configurations": [
         {
           "type": "2 BHK",
-          "area": "850 - 900 sq.ft",
-          "price": "₹2.05 Cr* Onwards",
+          "area": "On Request",
+          "price": "₹On Request",
           "description": "Premium 2 BHK in prime Nerul"
         },
         {
+          "type": "3 BHK",
+          "area": "On Request",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
+          "type": "3.5 BHK",
+          "area": "On Request",
+          "price": "₹On Request",
+          "description": ""
+        },
+        {
           "type": "4 BHK",
-          "area": "1984 sq.ft",
+          "area": "On Request",
           "price": "₹On Request",
           "description": "Luxury 4 BHK with sea views"
         }
@@ -2760,16 +3069,26 @@
     "floorPlans": [
       {
         "type": "2 BHK",
-        "area": "850 - 900 sq.ft",
+        "area": "On Request",
         "image": "/floorplans/Blur-unit.webp"
       },
       {
+        "type": "3 BHK",
+        "area": "On Request",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "3.5 BHK",
+        "area": "On Request",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
         "type": "4 BHK",
-        "area": "1984 sq.ft",
+        "area": "On Request",
         "image": "/floorplans/Blur-unit.webp"
       }
     ],
-    "possessionDate": "Dec 2029",
+    "possessionDate": "Dec 2031",
     "reraNumber": "PR1330002600138",
     "gallery": [
       "/gallery/novavista-1.webp",
@@ -2780,8 +3099,8 @@
       "/gallery/novavista-6.webp"
     ],
     "mapCoords": {
-      "lat": 19.033,
-      "lng": 73.0169
+      "lat": 19.045387,
+      "lng": 73.0267351
     },
     "nearbyPlaces": [
       {
@@ -2796,14 +3115,20 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹44,500/month",
+      "startingFrom": "₹1,44,000/month",
       "downPayment": "25%",
-      "interestRate": "8.50%",
+      "interestRate": "8.5%",
       "tenure": "30 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": true,
-    "launchDate": "2026-04-05"
+    "launchDate": "2026-04-05",
+    "bhk": [
+      "2 BHK",
+      "3 BHK",
+      "3.5 BHK",
+      "4 BHK"
+    ]
   },
   {
     "slug": "today-airoli",
@@ -3226,7 +3551,7 @@
     "slug": "lodha-opulis",
     "name": "Lodha Opulis",
     "location": "kdmc",
-    "price": "₹1.44 Cr* onwards",
+    "price": "₹1.51 – 1.91 Cr",
     "image": "/projects/lodha-opulis.webp",
     "masterPlan": "/floorplans/On- request-master.webp",
     "locationMap": "/maps/lodha-opulis-location.webp",
@@ -3238,20 +3563,32 @@
       "landmark": "Near Kalyan-Shil Road"
     },
     "priceDetails": {
-      "range": "₹1.44 Cr* Onwards",
-      "perSqft": "1113 - 2498 sq.ft",
+      "range": "₹1.51 – 1.91 Cr",
+      "perSqft": "1113 - 1354 sq.ft",
       "configurations": [
         {
-          "type": "3 BHK",
-          "area": "1113 - 2498 sq.ft",
-          "price": "₹1.44 Cr* Onwards",
-          "description": "Value 1 BHK with Lodha quality"
+          "type": "3 BHK with deck (Tower D)",
+          "area": "1113 sq.ft",
+          "price": "₹1.51 Cr + taxes",
+          "description": ""
         },
         {
-          "type": "4 BHK",
-          "area": "2297 - 3300 sq.ft",
-          "price": "₹On Request",
-          "description": "Premium 2 BHK with modern amenities"
+          "type": "3 BHK with deck (Tower C)",
+          "area": "1113 sq.ft",
+          "price": "₹1.60 Cr + taxes",
+          "description": ""
+        },
+        {
+          "type": "3 BHK + study (Tower F)",
+          "area": "1354 sq.ft",
+          "price": "₹1.81 Cr + taxes",
+          "description": ""
+        },
+        {
+          "type": "3 BHK + study (Towers A & B)",
+          "area": "1354 sq.ft",
+          "price": "₹1.91 Cr + taxes",
+          "description": ""
         }
       ]
     },
@@ -3261,7 +3598,7 @@
       "projectsCount": 200,
       "description": "Bringing the Lodha promise of quality and timely delivery to Kalyan's growth corridor."
     },
-    "about": "Lodha Opulis Palava - a 50-acre masterpiece that redefines luxury living in MMR. Designed by the visionary Hafeez Contractor, this Art Deco-inspired landmark boasts the region’s largest 1 lakh sq. ft. clubhouse, seamlessly integrated with over 30 acres of lush open spaces. A sanctuary of elegance and tranquility, it deals an escape from the city's hustle while embracing sophistication at its finest.",
+    "about": "Lodha Opulis is a 50-acre Art Deco development on Kalyan-Shil Road with about 30 acres of greens, palatial decks and a ~1 lakh sq ft clubhouse — the largest recreational space in the MMR.",
     "amenities": [
       "Swimming Pool",
       "Gym",
@@ -3273,17 +3610,27 @@
     ],
     "floorPlans": [
       {
-        "type": "3 BHK",
-        "area": "113 - 2498 sq.ft",
-        "image": "/floorplans/opulis-1bhk.webp"
+        "type": "3 BHK with deck (Tower D)",
+        "area": "1113 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       },
       {
-        "type": "4 BHK",
-        "area": "2297 - 3300 sq.ft",
-        "image": "/floorplans/opulis-1bhk.webp"
+        "type": "3 BHK with deck (Tower C)",
+        "area": "1113 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "3 BHK + study (Tower F)",
+        "area": "1354 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
+      },
+      {
+        "type": "3 BHK + study (Towers A & B)",
+        "area": "1354 sq.ft",
+        "image": "/floorplans/Comming soon.webp"
       }
     ],
-    "possessionDate": "Sep 2029 - 30",
+    "possessionDate": "Dec 2028 – Jun 2030",
     "reraNumber": "P51700079035",
     "gallery": [
       "/gallery/opulis-1.webp",
@@ -3293,8 +3640,8 @@
       "/gallery/opulis-5.webp"
     ],
     "mapCoords": {
-      "lat": 19.2183,
-      "lng": 73.0789
+      "lat": 19.1808815,
+      "lng": 73.0894499
     },
     "nearbyPlaces": [
       {
@@ -3309,13 +3656,16 @@
       }
     ],
     "emi": {
-      "startingFrom": "₹28,200/month",
+      "startingFrom": "₹84,000/month",
       "downPayment": "30%",
       "interestRate": "8.35%",
       "tenure": "25 Years"
     },
     "category": "pre-launch",
     "isNewLaunch": true,
-    "launchDate": "2026-05-30"
+    "launchDate": "2026-05-30",
+    "bhk": [
+      "3 BHK"
+    ]
   }
 ]
