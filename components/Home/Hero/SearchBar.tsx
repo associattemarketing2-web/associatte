@@ -158,7 +158,7 @@ export const SearchBar = memo(({
             onChange={(e) => onSearchQueryChange(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search or speak: '2 BHK in Kothrud under 90 lakh'..."
-            className="w-full pl-11 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#005E60]/20 focus:border-[#005E60] transition-all text-sm"
+            className="w-full pl-11 pr-12 py-3 bg-slate-50 text-slate-900 placeholder:text-slate-400 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#005E60]/20 focus:border-[#005E60] transition-all text-sm"
             aria-label="Search properties"
           />
           {(onVoiceResult || onVoiceInterim) && (

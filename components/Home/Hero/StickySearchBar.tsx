@@ -167,7 +167,7 @@ export const StickySearchBar = memo(({
                 value={searchQuery}
                 onChange={(e) => onSearchQueryChange(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="w-full pl-8 pr-3 py-2 rounded-lg outline-none text-xs placeholder:text-slate-400 border transition-colors"
+                className="w-full pl-8 pr-3 py-2 rounded-lg outline-none text-xs text-slate-900 placeholder:text-slate-400 border transition-colors"
                 style={{ backgroundColor: 'rgb(248 250 252)', borderColor: '#e2e8f0' }}
                 onFocus={(e) => {
                   e.target.style.borderColor = BRAND_GREEN;

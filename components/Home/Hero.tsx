@@ -141,17 +141,23 @@ export default function Hero({ initialCity = 'Pune', onSearch, onFilterChange }:
   // unit types) fetched once from the data store. Falls back to the static list
   // until it loads, so the dropdown is never empty.
   const [liveSuggestions, setLiveSuggestions] = useState<string[]>([]);
+  // Project name (lowercased) → its page, so a searched project opens directly.
+  const projectLinks = useRef<Record<string, string>>({});
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch('/api/search-suggestions');
-        const data = await res.json().catch(() => []);
-        if (!cancelled && Array.isArray(data) && data.length) setLiveSuggestions(data);
+        const res = await fetch('/api/search-suggestions?links=1');
+        const data = await res.json().catch(() => null);
+        if (cancelled || !data) return;
+        if (Array.isArray(data.suggestions) && data.suggestions.length) setLiveSuggestions(data.suggestions);
+        if (data.links && typeof data.links === 'object') projectLinks.current = data.links;
       } catch { /* keep the static fallback */ }
     })();
     return () => { cancelled = true; };
   }, []);
+  /** The page of a project whose name is exactly the text, if any. */
+  const projectPathFor = useCallback((text: string) => projectLinks.current[text.trim().toLowerCase()] || null, []);
 
   // Reveal the fixed sticky search only after the hero (and its own search bar)
   // has scrolled out of view, so the two search bars don't overlap.
@@ -168,7 +174,11 @@ export default function Hero({ initialCity = 'Pune', onSearch, onFilterChange }:
   const navigateToProperties = useCallback((searchParamsObj: URLSearchParams) => { router.push(`/properties?${searchParamsObj.toString()}`, { scroll: false }); }, [router]);
 
   const handleSearch = useCallback(async () => {
-    if (isSearching) return; setIsSearching(true);
+    if (isSearching) return;
+    // A project's name → straight to its page (no search round-trip).
+    const direct = !Object.keys(filters).length && projectPathFor(searchQuery);
+    if (direct) { setIsCityDropdownOpen(false); router.push(direct); return; }
+    setIsSearching(true);
     const citySlug = CITIES.find(c => c.name === selectedCity)?.slug || 'pune';
     const hasSearchQuery = searchQuery.trim().length > 0; const hasFilters = Object.keys(filters).length > 0;
     if (!hasSearchQuery && !hasFilters) {
@@ -214,7 +224,7 @@ export default function Hero({ initialCity = 'Pune', onSearch, onFilterChange }:
     if (filters.locality) queryParams.append('locality', filters.locality);
     try { await navigateToProperties(queryParams); onSearch?.({ city: selectedCity, query: searchQuery.trim(), filters: hasFilters ? filters : undefined }); setIsCityDropdownOpen(false); } catch (error) { console.error('Search navigation error:', error); }
     finally { setTimeout(() => setIsSearching(false), 200); }
-  }, [selectedCity, searchQuery, filters, onSearch, navigateToProperties, isSearching, router]);
+  }, [selectedCity, searchQuery, filters, onSearch, navigateToProperties, isSearching, router, projectPathFor]);
 
   // Category tab click: highlight the tab AND drive the on-page project sections
   // (Newly Launched / Top Selling filter by filters.propertyType). Clicking the
@@ -257,6 +267,8 @@ export default function Hero({ initialCity = 'Pune', onSearch, onFilterChange }:
   }, [debouncedSearchQuery, liveSuggestions]);
 
   const handleSuggestionClick = useCallback((suggestion: string) => {
+    const direct = projectPathFor(suggestion);
+    if (direct) { setSearchQuery(suggestion); router.push(direct); return; }
     setSearchQuery(suggestion); const newFilters: SearchFilters = { ...filters };
     if (suggestion.includes('BHK')) { const bhkMatch = suggestion.match(/(\d+\s*[RB]HK)/i); if (bhkMatch) newFilters.bhk = [bhkMatch[0].toUpperCase()]; }
     if (suggestion.toLowerCase().includes('under') || suggestion.toLowerCase().includes('below')) { const priceMatch = suggestion.match(/₹?([\d.]+)\s*([LC])/i); if (priceMatch) { const value = parseFloat(priceMatch[1]) * (priceMatch[2].toLowerCase() === 'cr' ? 10000000 : 100000); newFilters.priceRange = { min: 0, max: value }; } }
@@ -265,7 +277,7 @@ export default function Hero({ initialCity = 'Pune', onSearch, onFilterChange }:
     const localityMatch = Object.keys(LOCALITY_CITY_MAP).find(loc => suggestion.toLowerCase().includes(loc.toLowerCase()));
     if (localityMatch) { const targetCitySlug = LOCALITY_CITY_MAP[localityMatch]; const targetCity = CITIES.find(c => c.slug === targetCitySlug); if (targetCity) { if (!newFilters.bhk?.length && !newFilters.priceRange) { navigateToLocation(targetCity.name); return; } handleCityChange(targetCity.name); } }
     setFilters(newFilters); setTimeout(handleSearch, 50);
-  }, [filters, handleSearch, handleCityChange, navigateToLocation]);
+  }, [filters, handleSearch, handleCityChange, navigateToLocation, projectPathFor, router]);
 
   const handleClearFilters = useCallback(() => { setFilters({}); const citySlug = CITIES.find(c => c.name === selectedCity)?.slug || 'pune'; router.push(`/locations/${citySlug}`); }, [selectedCity, router]);
   const handleApplyFilters = useCallback(() => { handleSearch(); }, [handleSearch]);
@@ -390,7 +402,7 @@ export default function Hero({ initialCity = 'Pune', onSearch, onFilterChange }:
                       onChange={(e) => setSearchQuery(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                       placeholder="Search..."
-                      className="w-full pl-8 xs:pl-9 pr-2.5 xs:pr-3 py-2 xs:py-2.5 bg-slate-50 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all text-xs xs:text-sm placeholder:text-slate-400"
+                      className="w-full pl-8 xs:pl-9 pr-2.5 xs:pr-3 py-2 xs:py-2.5 bg-slate-50 text-slate-900 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all text-xs xs:text-sm placeholder:text-slate-400"
                       style={{
                         borderColor: '#e2e8f0',
                         '--tw-ring-color': `${BRAND.green}30`
