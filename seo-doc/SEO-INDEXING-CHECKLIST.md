@@ -1,4 +1,4 @@
-# SEO Indexing Checklist and Google Search Console Guide
+google-site-verification: google13872c6dfe88aced.html# SEO Indexing Checklist and Google Search Console Guide
 
 Nothing on this list has been done in Search Console yet. **No page is "indexed" until Search Console's URL Inspection says so.** Submitting a sitemap or requesting indexing does not guarantee it.
 
